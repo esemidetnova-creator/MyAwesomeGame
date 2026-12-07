@@ -11,11 +11,14 @@ WIN_LINES = (
     (0, 3, 6), (1, 4, 7), (2, 5, 8),
     (0, 4, 8), (2, 4, 6)
 )
-BACKGROUND = (245, 245, 245)
-TILE = (225, 225, 225)
-HOVER = (210, 210, 210)
-TEXT = (30, 30, 30)
-MUTED = (100, 100, 100)
+BACKGROUND = (19, 24, 39)
+TILE = (35, 44, 65)
+HOVER = (48, 59, 83)
+TEXT = (239, 242, 255)
+MUTED = (167, 178, 204)
+PURPLE = (173, 151, 255)
+YELLOW = (255, 202, 111)
+GREEN = (137, 226, 181)
 
 
 class TicTacToe:
@@ -92,38 +95,38 @@ def draw_game(screen, game, fonts):
     draw_text(screen, small_font, "Соберите три знака в ряд", 104, MUTED)
 
     if game.result == "X":
-        status = "Вы победили!"
+        status, color = "Вы победили!", GREEN
     elif game.result == "O":
-        status = "Компьютер победил"
+        status, color = "Компьютер победил", YELLOW
     elif game.result == "draw":
-        status = "Ничья"
+        status, color = "Ничья", TEXT
     elif game.turn == "O":
-        status = "Ход компьютера"
+        status, color = "Ход компьютера", YELLOW
     else:
-        status = "Ваш ход, нажмите на клетку"
-    draw_text(screen, normal_font, status, 132)
+        status, color = "Ваш ход, нажмите на клетку", PURPLE
+    draw_text(screen, normal_font, status, 132, color)
 
     mouse = pygame.mouse.get_pos()
     for index, mark in enumerate(game.board):
         rect = cell_rect(index)
         color = TILE
         if game.winning_line and index in game.winning_line:
-            color = (190, 220, 190)
+            color = (38, 76, 67)
         elif not mark and game.result is None and game.turn == "X":
             if rect.collidepoint(mouse):
                 color = HOVER
-        pygame.draw.rect(screen, color, rect)
+        pygame.draw.rect(screen, color, rect, border_radius=18)
 
         cx, cy = rect.center
         if mark == "X":
-            pygame.draw.line(screen, TEXT, (cx - 35, cy - 35), (cx + 35, cy + 35), 8)
-            pygame.draw.line(screen, TEXT, (cx + 35, cy - 35), (cx - 35, cy + 35), 8)
+            pygame.draw.line(screen, PURPLE, (cx - 35, cy - 35), (cx + 35, cy + 35), 8)
+            pygame.draw.line(screen, PURPLE, (cx + 35, cy - 35), (cx - 35, cy + 35), 8)
         elif mark == "O":
-            pygame.draw.circle(screen, TEXT, (cx, cy), 39, 8)
+            pygame.draw.circle(screen, YELLOW, (cx, cy), 39, 8)
 
-    button_color = HOVER if RESTART_RECT.collidepoint(mouse) else TILE
-    pygame.draw.rect(screen, button_color, RESTART_RECT)
-    draw_text(screen, normal_font, "Новая игра", RESTART_RECT.centery)
+    button_color = (192, 174, 255) if RESTART_RECT.collidepoint(mouse) else PURPLE
+    pygame.draw.rect(screen, button_color, RESTART_RECT, border_radius=14)
+    draw_text(screen, normal_font, "Новая игра", RESTART_RECT.centery, BACKGROUND)
 
 
 def main():
