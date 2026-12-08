@@ -1,18 +1,18 @@
 class StackIterator:
     def __init__(self, items):
-        self._items = items
-        self._index = len(items) - 1
+        self._items = items #запоминаем список стека
+        self._index = len(items) - 1 #указатель на последний элемент
 
     def __iter__(self):
-        return self
+        return self # Возвращаем тот же итератор с его текущей позицией
 
     def __next__(self):
-        if self._index < 0:
-            raise StopIteration
+        if self._index < 0: # Если прошли все элементы
+            raise StopIteration # Сообщаем, что обход закончен
 
-        value = self._items[self._index]
-        self._index -= 1
-        return value
+        value = self._items[self._index] # Запоминаем число на текущей позиции
+        self._index -= 1 # Сдвигаем указатель влево для следующего вызова
+        return value # Отдаём число, которое запомнили до сдвига
 
 
 class Stack:
