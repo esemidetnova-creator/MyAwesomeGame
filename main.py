@@ -26,48 +26,49 @@ class TicTacToe:
         self.reset()
 
     def reset(self):
-        self.board = [""] * 9
-        self.turn = "X"
-        self.result = None
-        self.winning_line = None
+        self.board = [""] * 9 # Девять клеток в одном списке, "" означает пустую клетку
+        self.turn = "X" # Игрок ходит первым
+        self.result = None # Пока партия идёт, результата нет
+        self.winning_line = None # При победе здесь будут номера клеток для подсветки
 
     def find_winning_line(self, mark):
-        for line in WIN_LINES:
-            if all(self.board[index] == mark for index in line):
-                return line
+        for line in WIN_LINES: # Перебираем 3 строки, 3 столбца и 2 диагонали
+            if all(self.board[index] == mark for index in line): 
+                return line # Возвращаем номера клеток победной тройки
         return None
 
     def play(self, index):
         if self.result is not None or not 0 <= index < 9 or self.board[index]:
-            return False
+            return False # Партия закончилась, индекс вне поля или клетка занята
 
-        self.board[index] = self.turn
-        self.winning_line = self.find_winning_line(self.turn)
+        self.board[index] = self.turn # Ставим знак того, кто сейчас ходит
+        self.winning_line = self.find_winning_line(self.turn) # Ищем тройку этого знака
         if self.winning_line:
-            self.result = self.turn
+            self.result = self.turn # Сохраняем победителя
         elif all(self.board):
-            self.result = "draw"
+            self.result = "draw" # Пустых клеток больше нет, победы тоже нет
         else:
-            self.turn = "O" if self.turn == "X" else "X"
+            self.turn = "O" if self.turn == "X" else "X" # Передаём ход
         return True
 
     def choose_computer_move(self):
         if self.result is not None or self.turn != "O":
             return None
-        empty = [index for index, mark in enumerate(self.board) if not mark]
+        empty = [index for index, mark in enumerate(self.board) if not mark] # Номера свободных клеток
+
         if not empty:
-            return None
+            return None 
 
         if random.random() < RANDOM_MOVE_CHANCE:
-            return random.choice(empty)
+            return random.choice(empty) # В 60% случаев выбираем свободную клетку случайно
 
-        for mark in ("O", "X"):
+        for mark in ("O", "X"): # Сначала ищем свою победу, потом угрозу от игрока
             for index in empty:
-                self.board[index] = mark
+                self.board[index] = mark # Ставим пробный знак
                 winning_line = self.find_winning_line(mark)
-                self.board[index] = ""
+                self.board[index] = "" # Стираем пробный знак
                 if winning_line:
-                    return index
+                    return index # Возвращаем номер подходящей клетки
 
         if 4 in empty:
             return 4
@@ -76,7 +77,7 @@ class TicTacToe:
 
 
 def cell_rect(index):
-    row, column = divmod(index, 3)
+    row, column = divmod(index, 3) # Частное даёт строку, остаток даёт столбец
     x = BOARD_X + column * CELL_SIZE + 5
     y = BOARD_Y + row * CELL_SIZE + 5
     return pygame.Rect(x, y, CELL_SIZE - 10, CELL_SIZE - 10)
